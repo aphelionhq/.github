@@ -37,7 +37,7 @@ The services behind the apps.
 | | Project | Role | What it does |
 | --- | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/zenith.png" width="32" alt=""> | **[Zenith](https://github.com/aphelionhq/zenith)** | Observability | Dashboards and alerts for metrics, logs and traces |
-| <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/polaris.png" width="32" alt=""> | **Polaris** | AI gateway | One endpoint for many AI providers, not public yet |
+| <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/polaris.png" width="32" alt=""> | **[Polaris](https://github.com/aphelionhq/polaris)** | AI gateway | One endpoint for many AI providers, from [9Router](https://github.com/decolua/9router) |
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/veyra.png" width="32" alt=""> | **[Veyra](https://github.com/aphelionhq/veyra)** | IP intelligence | Location, network and threat lookup |
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/relay.png" width="32" alt=""> | **[Relay](https://github.com/aphelionhq/relay)** | Payment webhooks | Verifies and forwards DOKU and Midtrans notifications |
 
@@ -50,6 +50,7 @@ Tools that work on their own.
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/strata.png" width="32" alt=""> | **[Strata](https://github.com/aphelionhq/strata)** | File management | Browse and move files between cloud drives with rclone |
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/nova.png" width="32" alt=""> | **[Nova](https://github.com/aphelionhq/nova)** | Video conferencing | Meetings in the browser, from [Jitsi Meet](https://github.com/jitsi/jitsi-meet) |
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/520pdf.png" width="32" alt=""> | **[520pdf](https://github.com/aphelionhq/520pdf)** | PDF and media tools | Edit and convert documents, from iHatePDF |
+| <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/lyra.svg" width="32" alt=""> | **[Lyra](https://github.com/aphelionhq/lyra)** | Music player | YouTube Music on macOS, Windows and Linux, from [YouTube Music Desktop App](https://github.com/ytmdesktop/ytmdesktop) |
 
 ## Join in
 
