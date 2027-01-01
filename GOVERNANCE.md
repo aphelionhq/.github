@@ -52,6 +52,26 @@ Maintainers remove `needs-response` when the answer is there.
 
 `develop` collects the work. A `release/X.Y.Z` branch goes to `master`, which gets the tag `vX.Y.Z` and a GitHub Release. Then `master` is merged back into `develop`.
 
+Every release has the same notes. The title is the project and the tag, such as `Saturn v1.12.0`. People read them to decide whether to update, so write what they can do now, not which pull requests were merged:
+
+```markdown
+## Highlights
+
+- **TIFF and PNG exports** keep your layer choice.
+- **Sign-in** asks for a code on a new device. Off by default.
+
+## Upgrade
+
+- Set `SMTP_HOST` before you turn on sign-in codes.
+```
+
+Write one to six highlights, and start each one with the area in bold. Keep `Upgrade` for breaking changes, migrations and new settings, and leave it out when there are none. A maintainer publishes them from a clone of `aphelionhq/.github`, and the script adds the title and the changelog link:
+
+```bash
+scripts/release-notes.py saturn v1.12.0 notes.md --check   # shows the result
+scripts/release-notes.py saturn v1.12.0 notes.md
+```
+
 ## Who decides
 
 The maintainers of Aphelion HQ decide, in public, in the issue or proposal itself. Disagree? Say so there, with an example.
