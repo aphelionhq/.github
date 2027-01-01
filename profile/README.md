@@ -23,12 +23,9 @@ The apps a team works in every day.
 
 | | Project | Role | What it does |
 | --- | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/orbit.png" width="32" alt=""> | **Orbit** | Unified platform | One sign-in for all the apps in this group, not public |
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/pulsar.png" width="32" alt=""> | **[Pulsar](https://github.com/aphelionhq/pulsar)** | Customer support | Live chat and WhatsApp desk, from [Chatwoot](https://github.com/chatwoot/chatwoot) |
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/saturn.png" width="32" alt=""> | **[Saturn](https://github.com/aphelionhq/saturn)** | Project management | Issues, cycles, modules and pages, from [Plane](https://github.com/makeplane/plane) |
 | <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/venus.png" width="32" alt=""> | **[Venus](https://github.com/aphelionhq/venus)** | Web analytics | Visitor statistics without cookies, from [Umami](https://github.com/umami-software/umami) |
-| <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/mercury.png" width="32" alt=""> | **Mercury** | Webmail | Mail for several accounts, part of Orbit, not public |
-| <img src="https://raw.githubusercontent.com/aphelionhq/.github/main/profile/marks/klyro.svg" width="32" alt=""> | **Klyro** | Short links | Links, QR codes and click statistics, part of Orbit, not public |
 
 ## Infrastructure
 
