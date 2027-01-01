@@ -5,7 +5,7 @@
 <h1 align="center">Aphelion HQ</h1>
 
 <p align="center">
-  <b>Open-source software ecosystem, built in Rust.</b><br>
+  <b>Open source apps and infrastructure for teams, builders, and self-hosters.</b><br>
   We take software people already rely on and rewrite it as one small program you can host yourself.
 </p>
 
