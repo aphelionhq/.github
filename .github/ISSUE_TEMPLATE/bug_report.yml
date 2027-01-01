@@ -2,29 +2,41 @@ name: Bug report
 description: Something does not work as it should
 labels: [bug]
 body:
-  - type: textarea
-    id: what
+  - type: markdown
     attributes:
-      label: What happened, and what did you expect?
-    validations: { required: true }
+      value: |
+        Thank you for the report. We can only fix what we can repeat, so please give steps that start from a fresh install or the demo.
+        Security problem? Do not write it here. Use [the private report](https://github.com/aphelionhq/.github/blob/main/SECURITY.md).
   - type: textarea
-    id: steps
+    id: reproduction
     attributes:
       label: Steps to reproduce
+      description: Start from a fresh install. A link to a failing test or a small sample repository is even better.
       placeholder: |
-        1. Open ...
-        2. Click ...
+        1. Install version ...
+        2. Open ...
+        3. Click ...
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
     validations: { required: true }
   - type: input
     id: version
     attributes:
       label: Version
-      description: Release number or commit
+      description: Release number or commit. Please try the latest release first.
     validations: { required: true }
   - type: input
     id: environment
     attributes:
-      label: Environment
+      label: System
       placeholder: macOS 26, Docker on Debian 13, Firefox 140 ...
     validations: { required: true }
   - type: textarea

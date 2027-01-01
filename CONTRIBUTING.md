@@ -5,8 +5,11 @@ Thank you for helping. This guide covers every Aphelion HQ project. If a reposit
 ## Before you write code
 
 - **Small fix** (bug, typo, docs): open a pull request directly.
-- **New feature, new dependency or a changed API:** open an issue first, so nobody writes code that cannot be merged.
+- **New feature, new dependency or a changed API:** send a feature request first. It becomes a proposal in Discussions, and a pull request can follow once it is accepted.
+- **Looking for work:** take an issue with `accepting-prs` or `good first issue` and say so in a comment.
 - **Security problem:** do not open an issue. Follow [SECURITY.md](SECURITY.md).
+
+How issues, labels and releases work: [GOVERNANCE.md](GOVERNANCE.md).
 
 Many projects are rewrites of an existing product. When behaviour is unclear, the original decides. Link the original source or docs in your issue.
 

@@ -1,6 +1,6 @@
 # Getting help
 
-- **How do I ...?** Read the project's README and its `docs/` folder first, then open an issue with your question.
+- **How do I ...?** Read the project's README and its `docs/` folder first, then ask under Q&A in the Discussions tab of the project.
 - **Something is broken:** open a bug report in that project.
 - **Security problem:** follow [SECURITY.md](SECURITY.md).
 

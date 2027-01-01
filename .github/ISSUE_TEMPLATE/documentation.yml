@@ -1,0 +1,13 @@
+name: Documentation
+description: Something in the docs is wrong or missing
+labels: [docs]
+body:
+  - type: markdown
+    attributes:
+      value: You can also fix it yourself. Pull requests for docs need no issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Link the page or file.
+    validations: { required: true }

@@ -1,0 +1,112 @@
+# Shared issue, pull request and release flow. Each repository calls it from its own
+# .github/workflows/community.yml, so a change here reaches all of them.
+#
+# SECURITY: this also runs on pull_request_target with write access. Never check out or run
+# pull request code here, and pass titles and bodies as data, never inside a command.
+name: Community
+
+on:
+  workflow_call:
+
+permissions: {}
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  GUIDE: https://github.com/aphelionhq/.github/blob/main/GOVERNANCE.md
+
+jobs:
+  no-reproduction:
+    if: github.event_name == 'issues' && github.event.label.name == 'no-reproduction'
+    runs-on: ubuntu-latest
+    permissions: { issues: write }
+    steps:
+      - env:
+          NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          gh issue comment "$NUMBER" --body "Hi @$AUTHOR, we cannot repeat this problem with the steps given, so we are closing it for now. Add steps that start from a fresh install to the description, then leave a comment and we will open it again. What we need: $GUIDE#bugs"
+          gh issue edit "$NUMBER" --remove-label no-reproduction
+          gh issue close "$NUMBER" --reason "not planned"
+
+  support:
+    if: github.event_name == 'issues' && github.event.label.name == 'support'
+    runs-on: ubuntu-latest
+    permissions: { issues: write }
+    steps:
+      - env:
+          NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          gh issue comment "$NUMBER" --body "Hi @$AUTHOR, this looks like a question about using the project, and issues are for bugs. Please ask it in Discussions, where others can find the answer too: https://github.com/$GH_REPO/discussions/new?category=q-a. If it is a bug after all, tell us here."
+          gh issue edit "$NUMBER" --remove-label support
+          gh issue close "$NUMBER" --reason "not planned"
+
+  feature-issue:
+    if: github.event_name == 'issues' && github.event.label.name == 'feature-request'
+    runs-on: ubuntu-latest
+    permissions: { issues: write, discussions: write }
+    steps:
+      - env:
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          title=$(jq -r '.issue.title' "$GITHUB_EVENT_PATH")
+          body=$(jq -r '"_Proposed by @" + .issue.user.login + " in " + .issue.html_url + "_\n\n" + (.issue.body // "")' "$GITHUB_EVENT_PATH")
+          ids=$(gh api graphql -F owner="${GH_REPO%/*}" -F name="${GH_REPO#*/}" -f query='query($owner:String!,$name:String!){repository(owner:$owner,name:$name){id discussionCategories(first:25){nodes{id slug}}}}')
+          repository=$(jq -r '.data.repository.id' <<<"$ids")
+          category=$(jq -er '.data.repository.discussionCategories.nodes[]|select(.slug=="ideas").id' <<<"$ids")
+          url=$(gh api graphql -f repository="$repository" -f category="$category" -f title="$title" -f body="$body" -f query='mutation($repository:ID!,$category:ID!,$title:String!,$body:String!){createDiscussion(input:{repositoryId:$repository,categoryId:$category,title:$title,body:$body}){discussion{url}}}' --jq '.data.createDiscussion.discussion.url')
+          gh issue comment "$NUMBER" --body "Thank you for the idea. New features are discussed before anyone writes code, so we moved it to a proposal: $url. Please wait until it is accepted before you open a pull request. How this works: $GUIDE#new-features"
+          gh issue close "$NUMBER" --reason "not planned"
+
+  feature-pull-request:
+    if: github.event_name == 'pull_request_target' && github.event.action == 'labeled' && github.event.label.name == 'feature-request'
+    runs-on: ubuntu-latest
+    permissions: { issues: write, pull-requests: write }
+    steps:
+      - env:
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr close "$NUMBER" --comment "Thank you for the work. New features need an accepted proposal before a pull request. Please open one and link this pull request as an example: https://github.com/$GH_REPO/discussions/new?category=ideas. We can open it again once the proposal is accepted. How this works: $GUIDE#new-features"
+
+  # A fix on the default branch is not in a release yet. Say so on the issues it closes.
+  merged:
+    if: github.event_name == 'pull_request_target' && github.event.action == 'closed' && github.event.pull_request.merged && github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions: { issues: write, pull-requests: read }
+    steps:
+      - env:
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr view "$NUMBER" --json closingIssuesReferences --jq '.closingIssuesReferences[].number' | while read -r issue; do
+            gh issue edit "$issue" --add-label "awaiting release" --remove-label needs-response
+          done
+
+  released:
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions: { issues: write }
+    steps:
+      - env:
+          TAG: ${{ github.event.release.tag_name || github.event.inputs.release }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          [ "$PRERELEASE" != true ] || exit 0
+          gh issue list --state all --label "awaiting release" --limit 500 --json number --jq '.[].number' | while read -r issue; do
+            gh issue comment "$issue" --body "Released in [$TAG](https://github.com/$GH_REPO/releases/tag/$TAG)."
+            gh issue edit "$issue" --remove-label "awaiting release"
+          done
+
+  no-response:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions: { issues: write, pull-requests: write }
+    steps:
+      - uses: actions/stale@v11
+        with:
+          days-before-stale: -1
+          days-before-close: 10
+          stale-issue-label: needs-response
+          stale-pr-label: needs-response
+          close-issue-message: We asked a question here and have not heard back for 10 days, so we are closing this. Leave a comment with the details and we will open it again.
+          close-pr-message: We asked a question here and have not heard back for 10 days, so we are closing this. Leave a comment when you want to go on and we will open it again.

@@ -1,6 +1,6 @@
 name: Feature request
-description: Suggest something new or a change
-labels: [enhancement]
+description: Propose something new. It moves to Discussions, where we decide together
+labels: [feature-request]
 body:
   - type: textarea
     id: problem
